@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Achieve Session Setup Script
-# Creates a new achieve session with unique ID
+# Goal Session Setup Script
+# Creates a new goal session with unique ID
 
 set -euo pipefail
 
@@ -13,7 +13,7 @@ SUCCESS_CRITERIA=""
 
 print_help() {
   cat << 'HELP_EOF'
-Achieve Session Setup
+Goal Session Setup
 
 USAGE:
   setup-session.sh "<goal>" [OPTIONS]
@@ -70,7 +70,7 @@ fi
 SESSION_ID=$(head -c 3 /dev/urandom | xxd -p)
 
 # Paths
-SESSIONS_DIR=".claude/achieve-sessions"
+SESSIONS_DIR=".claude/goal-sessions"
 INDEX_FILE="$SESSIONS_DIR/index.yaml"
 SESSION_DIR="$SESSIONS_DIR/$SESSION_ID"
 
@@ -80,7 +80,7 @@ mkdir -p "$SESSION_DIR"
 # Create/update index file
 if [[ ! -f "$INDEX_FILE" ]]; then
   cat > "$INDEX_FILE" << EOF
-# Achieve Sessions Index
+# Goal Sessions Index
 active_session: "$SESSION_ID"
 sessions:
   - id: "$SESSION_ID"
@@ -92,7 +92,7 @@ else
   if ! grep -q '^active_session:' "$INDEX_FILE" 2>/dev/null; then
     # Index file is malformed, recreate it
     cat > "$INDEX_FILE" << EOF
-# Achieve Sessions Index
+# Goal Sessions Index
 active_session: "$SESSION_ID"
 sessions:
   - id: "$SESSION_ID"
@@ -150,7 +150,7 @@ started_at: "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 ---
 
 Read and follow $PROTOCOL_PATH exactly.
-Goal state is in .claude/achieve-sessions/$SESSION_ID/state.yaml.
+Goal state is in .claude/goal-sessions/$SESSION_ID/state.yaml.
 EOF
 
 # Create research findings stub
@@ -201,7 +201,7 @@ EOF
 
 # Output success message
 cat << EOF
-Achieve session created!
+Goal session created!
 
 Session ID: $SESSION_ID
 Goal: ${GOAL:0:60}$([ ${#GOAL} -gt 60 ] && echo "...")

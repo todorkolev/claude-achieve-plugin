@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Achieve Plugin Stop Hook
+# Goal Plugin Stop Hook
 # Multi-session aware loop management
 # Based on ralph-wiggum's stop hook
 
@@ -10,7 +10,7 @@ set -euo pipefail
 HOOK_INPUT=$(cat)
 
 # Session management paths
-SESSIONS_DIR=".claude/achieve-sessions"
+SESSIONS_DIR=".claude/goal-sessions"
 INDEX_FILE="$SESSIONS_DIR/index.yaml"
 
 # Get transcript path from hook input (needed for session detection)
@@ -22,13 +22,13 @@ if [[ ! -f "$TRANSCRIPT_PATH" ]]; then
 fi
 
 # Determine active session from transcript markers (transparent parallel support)
-# Look for ACHIEVE_SESSION markers in the transcript
+# Look for GOAL_SESSION markers in the transcript
 # FIX: Use -E for extended regex and + (one or more) instead of * (zero or more)
-# This prevents matching empty session IDs like "ACHIEVE_SESSION: "
-ACTIVE_SESSION=$(grep -oE 'ACHIEVE_SESSION: [a-f0-9]+' "$TRANSCRIPT_PATH" 2>/dev/null | tail -1 | sed 's/ACHIEVE_SESSION: //' || echo "")
+# This prevents matching empty session IDs like "GOAL_SESSION: "
+ACTIVE_SESSION=$(grep -oE 'GOAL_SESSION: [a-f0-9]+' "$TRANSCRIPT_PATH" 2>/dev/null | tail -1 | sed 's/GOAL_SESSION: //' || echo "")
 
-# No fallback to index.yaml - if no ACHIEVE_SESSION marker in transcript,
-# this is not an achieve:goal conversation and we should not interfere
+# No fallback to index.yaml - if no GOAL_SESSION marker in transcript,
+# this is not a goal:achieve conversation and we should not interfere
 
 if [[ -z "$ACTIVE_SESSION" ]] || [[ "$ACTIVE_SESSION" == "null" ]]; then
   # No active session - allow exit
@@ -64,18 +64,18 @@ COMPLETION_PROMISE=$(echo "$FRONTMATTER" | grep '^completion_promise:' | sed 's/
 
 # Validate numeric fields
 if [[ ! "$ITERATION" =~ ^[0-9]+$ ]]; then
-  echo "Warning: Achieve session $ACTIVE_SESSION has corrupted iteration count" >&2
+  echo "Warning: Goal session $ACTIVE_SESSION has corrupted iteration count" >&2
   exit 0
 fi
 
 if [[ ! "$MAX_ITERATIONS" =~ ^[0-9]+$ ]]; then
-  echo "Warning: Achieve session $ACTIVE_SESSION has corrupted max_iterations" >&2
+  echo "Warning: Goal session $ACTIVE_SESSION has corrupted max_iterations" >&2
   exit 0
 fi
 
 # Check if max iterations reached
 if [[ $MAX_ITERATIONS -gt 0 ]] && [[ $ITERATION -ge $MAX_ITERATIONS ]]; then
-  echo "Achieve session $ACTIVE_SESSION: Max iterations ($MAX_ITERATIONS) reached."
+  echo "Goal session $ACTIVE_SESSION: Max iterations ($MAX_ITERATIONS) reached."
   # Mark session as completed in index
   sed -i "s/status: active/status: max_iterations_reached/" "$SESSION_DIR/state.yaml" 2>/dev/null || true
   # Remove from active
@@ -117,7 +117,7 @@ if [[ "$COMPLETION_PROMISE" != "null" ]] && [[ -n "$COMPLETION_PROMISE" ]]; then
 
   # ONLY exact match ends the session - partial achievements continue iterating
   if [[ -n "$PROMISE_TEXT" ]] && [[ "$PROMISE_TEXT" = "$COMPLETION_PROMISE" ]]; then
-    echo "Achieve session $ACTIVE_SESSION: Goal achieved! <promise>$COMPLETION_PROMISE</promise>"
+    echo "Goal session $ACTIVE_SESSION: Goal achieved! <promise>$COMPLETION_PROMISE</promise>"
     # Mark session as completed
     sed -i "s/status: active/status: achieved/" "$SESSION_DIR/state.yaml" 2>/dev/null || true
     sed -i "s/^active_session:.*/active_session: null/" "$INDEX_FILE"
@@ -144,9 +144,9 @@ mv "$TEMP_FILE" "$LOOP_STATE_FILE"
 # Build system message
 GOAL_SUMMARY=$(grep '^goal:' "$SESSION_DIR/state.yaml" 2>/dev/null | head -1 | sed 's/goal: *//' | cut -c1-40 || echo "unknown")
 if [[ "$COMPLETION_PROMISE" != "null" ]] && [[ -n "$COMPLETION_PROMISE" ]]; then
-  SYSTEM_MSG="Achieve [$ACTIVE_SESSION] iteration $NEXT_ITERATION | Goal: $GOAL_SUMMARY... | To complete: <promise>$COMPLETION_PROMISE</promise>"
+  SYSTEM_MSG="Goal [$ACTIVE_SESSION] iteration $NEXT_ITERATION | Goal: $GOAL_SUMMARY... | To complete: <promise>$COMPLETION_PROMISE</promise>"
 else
-  SYSTEM_MSG="Achieve [$ACTIVE_SESSION] iteration $NEXT_ITERATION | Goal: $GOAL_SUMMARY..."
+  SYSTEM_MSG="Goal [$ACTIVE_SESSION] iteration $NEXT_ITERATION | Goal: $GOAL_SUMMARY..."
 fi
 
 # Output JSON to block stop and feed prompt back

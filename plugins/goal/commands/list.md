@@ -3,16 +3,16 @@ version: "1.0"
 description: "List all goal sessions"
 ---
 
-# /list-goals
+# /list
 
 List all goal sessions and their status.
 
 ## Instructions
 
-1. Check if `.claude/achieve-sessions/index.yaml` exists
+1. Check if `.claude/goal-sessions/index.yaml` exists
 
 2. If the file does NOT exist:
-   - Report: "No achieve sessions found."
+   - Report: "No goal sessions found."
    - Exit
 
 3. If the file EXISTS:
@@ -28,7 +28,7 @@ List all goal sessions and their status.
 ## Example Output
 
 ```
-ACHIEVE SESSIONS
+GOAL SESSIONS
 
 Active: abc123
 
@@ -45,5 +45,5 @@ ghi789  | achieved| 12/30| complete | Fix the login bug
 ```
 No goal sessions found.
 
-Start one with: /achieve:goal <goal description>
+Start one with: /goal:achieve <goal description>
 ```

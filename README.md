@@ -1,4 +1,4 @@
-# Achieve Plugin
+# Goal Plugin
 
 Goal-driven iterative development with multi-session support.
 
@@ -6,9 +6,9 @@ Goal-driven iterative development with multi-session support.
 
 | Command | Description |
 |---------|-------------|
-| `/achieve:goal <goal>` | Start a new goal session |
-| `/achieve:list-goals` | List all sessions and their status |
-| `/achieve:cancel-goal [id]` | Cancel a session (active if no id) |
+| `/goal:achieve <goal>` | Start a new goal session |
+| `/goal:list` | List all sessions and their status |
+| `/goal:cancel [id]` | Cancel a session (active if no id) |
 
 ## How It Works
 
@@ -19,10 +19,10 @@ Goal-driven iterative development with multi-session support.
 
 ## Session Management
 
-Sessions are stored in `.claude/achieve-sessions/`:
+Sessions are stored in `.claude/goal-sessions/`:
 
 ```
-.claude/achieve-sessions/
+.claude/goal-sessions/
 ├── index.yaml              # Active session + list
 ├── abc123/
 │   ├── state.yaml          # Goal, criteria, attempts
@@ -47,11 +47,11 @@ Run multiple goals in parallel using separate terminal sessions:
 ```bash
 # Terminal 1
 claude
-/achieve:goal "Build REST API"
+/goal:achieve "Build REST API"
 
 # Terminal 2
 claude
-/achieve:goal "Fix auth bug"
+/goal:achieve "Fix auth bug"
 ```
 
 Each terminal runs its own independent loop. Session tracking happens transparently via transcript markers - no environment variables needed.
@@ -67,7 +67,7 @@ Structured development through automatic phases:
 ## Stop Criteria
 
 The loop stops when:
-1. You output `<promise>ACHIEVED</promise>` (goal complete)
+1. The agent outputs `<promise>ACHIEVED</promise>` (goal complete)
 2. Max iterations reached (default: 50)
 
 ## Installation
@@ -79,13 +79,13 @@ Use Claude Code's built-in `/plugin` command for installation.
 In Claude Code, run:
 
 ```
-/plugin marketplace add todorkolev/claude-achieve-plugin
+/plugin marketplace add todorkolev/claude-goal-plugin
 ```
 
 ### Step 2: Install the Plugin
 
 ```
-/plugin install achieve@claude-achieve-plugin
+/plugin install goal@claude-goal-plugin
 ```
 
 That's it! The plugin is now installed.
@@ -93,4 +93,3 @@ That's it! The plugin is now installed.
 ## Acknowledgments
 
 The phase-based workflow (research, plan, build, validate) is inspired by [Buildforce CLI](https://github.com/berserkdisruptors/buildforce-cli).
-

@@ -1,6 +1,6 @@
 {
-  "name": "achieve",
-  "version": "1.0.2",
+  "name": "goal",
+  "version": "1.0.3",
   "description": "Goal-driven iterative development with multi-session support. Achieve complex goals through buildforce phases with automatic iteration until success.",
   "author": {
     "name": "Local Development"

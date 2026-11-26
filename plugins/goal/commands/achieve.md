@@ -5,7 +5,7 @@ argument-hint: "<goal description>"
 allowed-tools: ["Bash(*)", "Read(*)", "Write(*)", "Edit(*)", "Glob(*)", "Grep(*)", "Task(*)", "WebFetch(*)", "WebSearch(*)", "mcp__*"]
 ---
 
-# /goal Command
+# /achieve Command
 
 Goal: $ARGUMENTS
 
@@ -59,7 +59,7 @@ If criteria are unclear → Ask using AskUserQuestion
 Display summary:
 
 ```
-ACHIEVE: [Goal summary - first 50 chars]
+GOAL: [Goal summary - first 50 chars]
 
 Success Criteria:
 - [Criterion 1]
@@ -91,7 +91,7 @@ Where:
 After the script completes, it outputs a session ID. You MUST immediately output this marker:
 
 ```
-ACHIEVE_SESSION: <session_id>
+GOAL_SESSION: <session_id>
 ```
 
 This marker enables parallel sessions in different terminal windows.

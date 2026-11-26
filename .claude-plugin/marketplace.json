@@ -1,20 +1,20 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "claude-achieve-plugin",
-  "version": "1.0.0",
+  "name": "claude-goal-plugin",
+  "version": "1.1.0",
   "description": "Goal-driven iterative development plugin for Claude Code",
   "owner": {
     "name": "Todor Kolev"
   },
   "plugins": [
     {
-      "name": "achieve",
+      "name": "goal",
       "description": "Goal-driven iterative development with multi-session support. Achieve complex goals through buildforce phases with automatic iteration until success.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": {
         "name": "Todor Kolev"
       },
-      "source": "./plugins/achieve",
+      "source": "./plugins/goal",
       "category": "productivity"
     }
   ]

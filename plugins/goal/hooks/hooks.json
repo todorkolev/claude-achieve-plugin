@@ -1,5 +1,5 @@
 {
-  "description": "Achieve plugin stop hook for multi-session goal loops",
+  "description": "Goal plugin stop hook for multi-session goal loops",
   "hooks": {
     "Stop": [
       {
